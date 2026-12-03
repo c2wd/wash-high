@@ -569,7 +569,7 @@ const NAV=[
  ["Parents",[["Parent Portal","Grades, attendance, messages","#quick","parents"],["Enroll or register","Kindergarten and new students","enrollment.html"],["Pay lunch & fees","","#quick","parents"],["Report an absence","","#quick","parents"],["Parent-teacher conferences","Dec 10–11, early release","#announcements"]]],
  ["Staff",[["Staff portal","","#quick","staff"],["Find a substitute","","#quick","staff"],["Payroll & benefits","","#quick","staff"],["Professional development","","#quick","staff"]]],
  ["Students",[["Homework hub","","#quick","students"],["Library catalog","","#quick","students"],["Counseling","","#quick","students"],["College & career","","#quick","students"],["Clubs & activities","","#quick","students"]]],
- ["Community",[["News","Stories from our classrooms","#news"],["Announcements","","#announcements"],["Athletics","Scores, schedules and tickets","#athletics"],["Community feed","Live from our campuses","#community"],["Volunteer"],["Rent a facility"]]]
+ ["Community",[["News","Stories from our classrooms","#news"],["Announcements","","#announcements"],["Athletics","Scores, schedules and tickets","athletics.html"],["Community feed","Live from our campuses","#community"],["Volunteer"],["Rent a facility"]]]
 ];
 $("#mainnav").innerHTML=NAV.map((n,i)=>`<div class="nav-item"><button aria-expanded="false" aria-controls="dd${i}">${n[0]}</button><div class="drop" id="dd${i}">${n[1].map(l=>`<a href="${l[2]?(l[2][0]==="#"?"./"+l[2]:l[2]):"#"}"${l[3]?` data-aud="${l[3]}"`:""}>${l[0]}${l[1]?`<small>${l[1]}</small>`:""}</a>`).join("")}</div></div>`).join("");
 const closeNav=()=>$$(".nav-item").forEach(x=>{x.classList.remove("open");x.firstElementChild.setAttribute("aria-expanded","false")});
